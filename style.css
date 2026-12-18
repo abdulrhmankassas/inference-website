@@ -1,0 +1,153 @@
+/* ملف: style.css — تنسيق الموقع كله */
+
+/* box-sizing: الحشو والحدود تُحسب ضمن عرض العنصر */
+* { box-sizing: border-box; }
+
+/* تنسيق الصفحة العام */
+body {
+    margin: 0;                              /* إلغاء الهامش الافتراضي */
+    font-family: Tahoma, Arial, sans-serif; /* خط واضح للعربية */
+    background: #f4f6fb;                    /* لون الخلفية */
+    color: #222;                            /* لون النص */
+    line-height: 1.8;                       /* تباعد الأسطر */
+    display: flex;                          /* ترتيب مرن */
+    flex-direction: column;                 /* العناصر تحت بعضها */
+    min-height: 100vh;                      /* الصفحة بطول الشاشة على الأقل */
+}
+
+/* شريط الرأس */
+header {
+    background: #1f3864;                    /* أزرق غامق */
+    padding: 12px 24px;                     /* مسافة داخلية */
+    display: flex;                          /* الشعار والقائمة في سطر */
+    flex-wrap: wrap;                        /* ينتقل لسطر جديد إن ضاق المكان */
+    justify-content: space-between;         /* الشعار يميناً والقائمة يساراً */
+    align-items: center;                    /* توسيط عمودي */
+    gap: 12px;                              /* فراغ بينهما */
+}
+
+/* اسم الموقع */
+.logo { color: #fff; font-size: 22px; font-weight: bold; text-decoration: none; }
+
+/* قائمة التنقل وروابطها */
+nav { display: flex; flex-wrap: wrap; gap: 6px; }
+nav a { color: #dbe4ff; text-decoration: none; padding: 4px 10px; border-radius: 6px; }
+
+/* شكل الرابط عند المرور عليه، ورابط الصفحة الحالية */
+nav a:hover, nav a.active { background: #3b5bab; color: #fff; }
+
+/* محتوى الصفحة: عرض محدود في الوسط */
+main {
+    width: 100%;                            /* كامل العرض المتاح */
+    max-width: 900px;                       /* دون أن يتجاوز 900 بكسل */
+    margin: 0 auto;                         /* توسيط أفقي */
+    padding: 24px 16px;                     /* مسافة داخلية */
+    flex: 1;                                /* يدفع التذييل إلى الأسفل */
+}
+
+/* العناوين */
+h1, h2 { color: #1f3864; line-height: 1.4; }
+h2 { font-size: 19px; margin-top: 0; }
+
+/* قسم الترحيب */
+.hero { text-align: center; padding: 24px 0; }
+
+/* الزر */
+.button {
+    display: inline-block;                  /* ليقبل المسافات الداخلية */
+    background: #2f5496;
+    color: #fff;
+    padding: 8px 22px;
+    border: none;                           /* دون حدود */
+    border-radius: 6px;                     /* زوايا دائرية */
+    text-decoration: none;
+    font: inherit;                          /* نفس خط الصفحة */
+    cursor: pointer;                        /* مؤشر اليد */
+}
+
+/* شبكة البطاقات: عدد الأعمدة يتغير حسب عرض الشاشة */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /* كل عمود 230 بكسل على الأقل */
+    gap: 16px;
+}
+
+/* البطاقة: صندوق أبيض بظل خفيف */
+.card {
+    background: #fff;
+    padding: 18px 22px;
+    border-radius: 10px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 16px;
+}
+.cards .card { margin-bottom: 0; }          /* الشبكة تكفي للفراغ بين البطاقات */
+
+/* مسافة قبل أرقام القائمة المرقمة */
+ol.card { padding-right: 40px; }
+
+/* الجدول */
+table { width: 100%; border-collapse: collapse; background: #fff; } /* دمج الحدود */
+th, td { border: 1px solid #ccd3e3; padding: 10px; text-align: right; }
+th { background: #d9e2f3; }                 /* لون رأس الجدول */
+
+/* حقول النموذج */
+label { display: block; margin-bottom: 4px; }
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 14px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font: inherit;
+}
+
+/* التذييل */
+footer { background: #1f3864; color: #fff; text-align: center; font-size: 14px; }
+
+/* رسالة الخطأ */
+.error { color: #b00020; margin-top: 0; }
+
+/* زر القائمة مخفي في الشاشات الكبيرة */
+#menuButton {
+    display: none;
+    background: none;                       /* دون خلفية */
+    border: 1px solid #fff;
+    border-radius: 6px;
+    color: #fff;
+    font: inherit;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+/* هذه القواعد تعمل فقط إذا كان عرض الشاشة 700 بكسل أو أقل */
+@media (max-width: 700px) {
+    .has-js #menuButton { display: block; }  /* إظهار الزر */
+    .has-js nav { display: none; width: 100%; flex-direction: column; } /* إخفاء القائمة */
+    .has-js.open nav { display: flex; }      /* إظهارها بعد الضغط على الزر */
+}
+
+/* رسالة النجاح */
+.success { background: #e6f4ea; color: #1e6b34; padding: 10px 16px; border-radius: 6px; }
+
+/* ===== لوحة التحكم ===== */
+
+/* زر على شكل رابط (تسجيل الخروج، حذف) */
+.link-button {
+    background: none;
+    border: none;
+    color: #dbe4ff;
+    font: inherit;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.link-button:hover { background: #3b5bab; color: #fff; }
+nav form, td form { margin: 0; display: inline; }   /* النموذج داخل القائمة والجدول يبقى في السطر */
+td .link-button { color: #b00020; }                  /* زر الحذف أحمر */
+td .link-button:hover { background: #fde8ec; color: #b00020; }
+
+/* أرقام الإحصائيات */
+.stat { font-size: 36px; font-weight: bold; color: #2f5496; margin: 0; }
+
+/* نموذج الدخول ونموذج المقال بعرض محدود */
+.narrow { max-width: 420px; margin: 0 auto 16px; }
