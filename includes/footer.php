@@ -3,6 +3,8 @@
 
 <footer>
     <p>Inference – Educational Website &copy; <?= date('Y') // السنة الحالية ?></p>
+    <?php // رابط تسجيل دخول المدير ($base لأن الصفحة قد تكون داخل admin/) ?>
+    <p><a href="<?= $base ?? '' ?>admin/login.php">دخول المدير</a></p>
 </footer>
 
 <script src="<?= $base ?? '' ?>script.js"></script> <!-- في آخر الصفحة حتى تكون العناصر قد حُمّلت -->
