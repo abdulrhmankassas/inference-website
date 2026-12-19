@@ -3,18 +3,14 @@
 # منع عرض محتويات المجلدات (حتى لا يرى الزائر أسماء الملفات)
 Options -Indexes
 
-# منع فتح ملفات مجلد includes من المتصفح (رمز 403 = ممنوع)
-RedirectMatch 403 /includes/
+# منع فتح المجلدات الداخلية من المتصفح (رمز 403 = ممنوع)
+# includes: الإعدادات والدوال | database: ملف SQL | scripts: أدوات سطر الأوامر | docs: التوثيق
+RedirectMatch 403 /(includes|database|scripts|docs)(/|$)
 
 # منع تحميل ملفات القاعدة والوثائق من المتصفح
 <FilesMatch "\.(sql|md)$">
     Require all denied
 </FilesMatch>
-
-# ملف إنشاء المدير للاستعمال من سطر الأوامر فقط
-<Files "setup_admin.php">
-    Require all denied
-</Files>
 
 # منع الملفات المخفية مثل .gitignore
 <FilesMatch "^\.">

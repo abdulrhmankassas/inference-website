@@ -44,3 +44,30 @@ deleteForms.forEach(function (form) {
         }
     });
 });
+
+// ===== 4) الوضع الفاتح / الداكن (الافتراضي داكن) =====
+const themeButton = document.getElementById('themeButton'); // الزر في الرأس
+
+// نقرأ اختيار الزائر المحفوظ سابقاً. try/catch لأن التخزين قد يكون ممنوعاً في بعض المتصفحات
+try {
+    if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.add('light'); // نفعّل الوضع الفاتح عند فتح الصفحة
+    }
+} catch (e) { /* نتجاهل الخطأ: يعمل الموقع بالوضع العادي */ }
+
+themeButton.addEventListener('click', function () {
+    // toggle تعيد true إذا أُضيف الصنف light، و false إذا حُذف
+    const isLight = document.documentElement.classList.toggle('light');
+    try {
+        localStorage.setItem('theme', isLight ? 'light' : 'dark'); // نحفظ الاختيار للزيارة القادمة
+    } catch (e) { /* لا مشكلة إن تعذر الحفظ */ }
+});
+
+// ===== 5) خطوات «كيف يعمل»: الضغط على خطوة يلوّنها =====
+const steps = document.querySelectorAll('ol.card li'); // يكون فارغاً في الصفحات الأخرى
+
+steps.forEach(function (step) {
+    step.addEventListener('click', function () {
+        step.classList.toggle('done'); // يضيف اللون أو يزيله
+    });
+});

@@ -43,7 +43,7 @@ $currentPage = $activePage ?? basename($_SERVER['SCRIPT_NAME']);
     <?php endif; ?>
     <!-- htmlspecialchars تمنع تنفيذ أي كود داخل العنوان (حماية من XSS) -->
     <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> | Inference</title>
-    <link rel="stylesheet" href="<?= $base ?>style.css"> <!-- ملف التنسيق -->
+    <link rel="stylesheet" href="<?= $base ?>assets/css/style.css"> <!-- ملف التنسيق -->
 </head>
 <body>
 
@@ -51,6 +51,8 @@ $currentPage = $activePage ?? basename($_SERVER['SCRIPT_NAME']);
     <a class="logo" href="<?= $base ?>index.php">Inference</a> <!-- اسم الموقع -->
     <!-- زر القائمة: يظهر في الهاتف فقط. type="button" حتى لا يرسل أي نموذج -->
     <button type="button" id="menuButton">&#9776; القائمة</button>
+    <!-- زر تبديل المظهر (فاتح/داكن): يعمل بـ assets/js/script.js -->
+    <button type="button" id="themeButton" title="تبديل المظهر">&#9680; المظهر</button>
     <nav id="menu">
         <?php foreach ($links as $file => $text): // نكرر لكل رابط في المصفوفة ?>
             <!-- الصفحة الحالية تأخذ الصنف active لتمييزها -->

@@ -1,0 +1,300 @@
+/* ملف: assets/css/style.css — تنسيق الموقع كله (تصميم داكن فخم: كحلي وذهبي) */
+
+/* ===== الألوان: نعرّفها مرة واحدة هنا ثم نستعملها بالاسم var(--...) ===== */
+:root {
+    --bg: #0a0e1a;          /* خلفية الصفحة: كحلي داكن جداً */
+    --bg-glow: #1a2250;     /* توهج أزرق خفيف في أعلى الخلفية */
+    --card: #131b31;        /* لون البطاقات والجداول */
+    --text: #e6eaf4;        /* لون النص */
+    --muted: #9aa7c2;       /* نص ثانوي (تواريخ وملاحظات) */
+    --heading: #f6efd9;     /* لون العناوين: عاجي */
+    --gold: #d4af37;        /* الذهبي الأساسي */
+    --gold-light: #f1d98a;  /* ذهبي فاتح للعناوين والتدرجات */
+    --border: rgba(212, 175, 55, 0.28); /* حدود ذهبية شفافة */
+    --header-bg: rgba(10, 14, 26, 0.85);/* خلفية الرأس شبه شفافة */
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* الوضع الفاتح (عاجي): نغيّر قيم الألوان فقط، فيتغير الموقع كله (يُفعَّل بالزر في الرأس) */
+html.light {
+    --bg: #f8f4ea;
+    --bg-glow: #efe3c0;
+    --card: #ffffff;
+    --text: #1d2433;
+    --muted: #5f6b85;
+    --heading: #14213d;
+    --gold: #a47f1c;
+    --gold-light: #7d5f10;
+    --border: rgba(164, 127, 28, 0.35);
+    --header-bg: rgba(248, 244, 234, 0.9);
+    --shadow: 0 8px 24px rgba(60, 45, 10, 0.14);
+}
+
+/* لون احتياطي للصفحة كلها (يظهر خلف التدرج) */
+html { background: var(--bg); }
+
+/* box-sizing: الحشو والحدود تُحسب ضمن عرض العنصر */
+* { box-sizing: border-box; }
+
+/* تنسيق الصفحة العام */
+body {
+    margin: 0;                              /* إلغاء الهامش الافتراضي */
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif; /* خط واضح للعربية */
+    background: radial-gradient(ellipse at top, var(--bg-glow), var(--bg) 60%) fixed; /* توهج من الأعلى */
+    color: var(--text);
+    line-height: 1.9;                       /* تباعد الأسطر */
+    display: flex;                          /* ترتيب مرن */
+    flex-direction: column;                 /* العناصر تحت بعضها */
+    min-height: 100vh;                      /* الصفحة بطول الشاشة على الأقل */
+}
+
+/* الروابط العادية */
+a { color: var(--gold-light); }
+
+/* ===== شريط الرأس: ثابت في الأعلى بخلفية زجاجية ===== */
+header {
+    position: sticky;                       /* يبقى ظاهراً عند التمرير */
+    top: 0;
+    z-index: 10;                            /* فوق باقي العناصر */
+    background: var(--header-bg);
+    backdrop-filter: blur(10px);            /* تغبيش ما خلف الرأس (تأثير زجاجي) */
+    border-bottom: 1px solid var(--border);
+    padding: 12px 28px;
+    display: flex;                          /* الشعار والقائمة في سطر */
+    flex-wrap: wrap;                        /* ينتقل لسطر جديد إن ضاق المكان */
+    justify-content: space-between;         /* الشعار يميناً والقائمة يساراً */
+    align-items: center;                    /* توسيط عمودي */
+    gap: 12px;
+}
+
+/* اسم الموقع: نص بتدرج ذهبي */
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;          /* تقص الخلفية على شكل الحروف */
+    background-clip: text;
+    color: transparent;
+}
+
+/* قائمة التنقل وروابطها */
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 15px;
+    transition: background 0.2s, color 0.2s;
+}
+/* شكل الرابط عند المرور عليه، ورابط الصفحة الحالية */
+nav a:hover, nav a.active { background: var(--gold); color: #111; }
+
+/* ===== محتوى الصفحة: عرض محدود في الوسط ===== */
+main {
+    width: 100%;                            /* كامل العرض المتاح */
+    max-width: 1000px;                      /* دون أن يتجاوز 1000 بكسل */
+    margin: 0 auto;                         /* توسيط أفقي */
+    padding: 40px 16px;                     /* مسافة داخلية */
+    flex: 1;                                /* يدفع التذييل إلى الأسفل */
+    animation: appear 0.6s ease;            /* المحتوى يظهر تدريجياً عند فتح الصفحة */
+}
+
+/* حركة الظهور: من شفاف ومنخفض قليلاً إلى كامل الظهور */
+@keyframes appear {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* العناوين */
+h1, h2 { color: var(--heading); line-height: 1.4; }
+h1 { font-size: 32px; margin-top: 0; }
+h1::after {                                 /* خط ذهبي قصير تحت كل عنوان رئيسي */
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin-top: 8px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 3px;
+}
+h2 { font-size: 20px; margin-top: 0; color: var(--gold-light); }
+
+/* ===== قسم الترحيب ===== */
+.hero {
+    text-align: center;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.25), transparent 45%), /* توهج ذهبي */
+        radial-gradient(circle at 85% 80%, rgba(90, 80, 220, 0.30), transparent 45%),   /* توهج بنفسجي */
+        var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 64px 24px;
+    margin-bottom: 36px;
+    box-shadow: var(--shadow);
+}
+.hero h1 { font-size: 44px; margin-bottom: 10px; }
+.hero h1::after { margin: 12px auto 0; }    /* الخط الذهبي في الوسط */
+.hero p { font-size: 19px; max-width: 620px; margin: 0 auto 28px; color: var(--muted); }
+
+/* شارة صغيرة فوق العنوان */
+.badge {
+    display: inline-block;
+    padding: 4px 16px;
+    margin-bottom: 14px;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ===== الزر الذهبي ===== */
+.button {
+    display: inline-block;                  /* ليقبل المسافات الداخلية */
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: #14110a;
+    font-weight: bold;
+    padding: 12px 34px;
+    border: none;                           /* دون حدود */
+    border-radius: 30px;                    /* شكل كبسولة */
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;                        /* مؤشر اليد */
+    box-shadow: 0 4px 16px rgba(212, 175, 55, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.button:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(212, 175, 55, 0.5); } /* يرتفع قليلاً */
+
+/* في الوضع الفاتح نستعمل ذهبياً أفتح للزر ليبقى النص واضحاً */
+html.light .button { background: linear-gradient(135deg, #f0d06a, #d4a62a); }
+
+/* ===== شبكة البطاقات: عدد الأعمدة يتغير حسب عرض الشاشة ===== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* كل عمود 240 بكسل على الأقل */
+    gap: 22px;
+}
+
+/* البطاقة: صندوق داكن بحد ذهبي وظل */
+.card {
+    background: var(--card);
+    padding: 24px 28px;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+    transition: transform 0.25s, border-color 0.25s;     /* حركة ناعمة عند المرور */
+}
+.card:hover { transform: translateY(-6px); border-color: var(--gold); } /* ترتفع البطاقة */
+.cards .card { margin-bottom: 0; }                       /* الشبكة تكفي للفراغ بين البطاقات */
+.card small { color: var(--muted); }                     /* التاريخ ونحوه */
+
+/* مسافة قبل أرقام القائمة المرقمة */
+ol.card { padding-right: 48px; }
+ol.card li::marker { color: var(--gold); font-weight: bold; } /* أرقام الخطوات بالذهبي */
+
+/* خطوات «كيف يعمل»: تُلوَّن عند الضغط عليها (يتحكم بها script.js) */
+ol.card li { padding: 8px 12px; border-radius: 10px; cursor: pointer; transition: background 0.2s; }
+ol.card li:hover { background: rgba(212, 175, 55, 0.12); }
+ol.card li.done { background: rgba(212, 175, 55, 0.25); }  /* خطوة تمت قراءتها */
+
+/* ===== الجدول ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;              /* دمج الحدود */
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;                       /* ليظهر تدوير الزوايا على الجدول */
+    box-shadow: var(--shadow);
+}
+th, td { border-bottom: 1px solid var(--border); padding: 14px; text-align: right; }
+th { background: rgba(212, 175, 55, 0.18); color: var(--gold-light); } /* رأس الجدول ذهبي شفاف */
+tbody tr:hover { background: rgba(212, 175, 55, 0.08); }               /* الصف تحت المؤشر */
+
+/* ===== حقول النموذج ===== */
+label { display: block; margin-bottom: 4px; font-weight: bold; color: var(--gold-light); }
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font: inherit;
+    background: rgba(127, 127, 127, 0.1);
+    color: var(--text);
+}
+input:focus, textarea:focus { outline: 2px solid var(--gold); } /* حقل نشط */
+
+/* ===== التذييل ===== */
+footer {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+    padding: 18px 16px;
+}
+footer p { margin: 4px 0; }
+
+/* رسالة الخطأ */
+.error { color: #ff6b6b; margin-top: 0; }
+
+/* ===== أزرار الرأس: القائمة (للهاتف) والوضع الفاتح/الداكن ===== */
+#menuButton, #themeButton {
+    background: none;                       /* دون خلفية */
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    color: var(--gold-light);
+    font: inherit;
+    padding: 4px 14px;
+    cursor: pointer;
+}
+#menuButton { display: none; }              /* زر القائمة مخفي في الشاشات الكبيرة */
+#themeButton:hover, #menuButton:hover { background: var(--gold); color: #111; }
+
+/* هذه القواعد تعمل فقط إذا كان عرض الشاشة 700 بكسل أو أقل */
+@media (max-width: 700px) {
+    .has-js #menuButton { display: block; }  /* إظهار الزر */
+    .has-js nav { display: none; width: 100%; flex-direction: column; } /* إخفاء القائمة */
+    .has-js.open nav { display: flex; }      /* إظهارها بعد الضغط على الزر */
+    .hero { padding: 44px 16px; }
+    .hero h1 { font-size: 30px; }            /* عنوان أصغر في الهاتف */
+    h1 { font-size: 26px; }
+}
+
+/* رسالة النجاح */
+.success { background: rgba(46, 160, 100, 0.18); color: #4cd68a; border: 1px solid #2e9e64; padding: 10px 16px; border-radius: 10px; }
+html.light .success { color: #1e6b34; }
+
+/* ===== لوحة التحكم ===== */
+
+/* زر على شكل رابط (تسجيل الخروج، حذف) */
+.link-button {
+    background: none;
+    border: none;
+    color: var(--text);
+    font: inherit;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.link-button:hover { background: var(--gold); color: #111; }
+nav form, td form { margin: 0; display: inline; }   /* النموذج داخل القائمة والجدول يبقى في السطر */
+td .link-button { color: #ff6b6b; }                  /* زر الحذف أحمر */
+td .link-button:hover { background: #ff6b6b; color: #fff; }
+
+/* أرقام الإحصائيات */
+.stat { font-size: 40px; font-weight: bold; color: var(--gold-light); margin: 0; }
+
+/* نموذج الدخول ونموذج المقال بعرض محدود */
+.narrow { max-width: 460px; margin: 0 auto 22px; }
+
+/* من يفضّل تقليل الحركة في نظامه: نلغي الحركات */
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+}

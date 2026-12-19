@@ -7,6 +7,6 @@
     <p><a href="<?= $base ?? '' ?>admin/login.php">دخول المدير</a></p>
 </footer>
 
-<script src="<?= $base ?? '' ?>script.js"></script> <!-- في آخر الصفحة حتى تكون العناصر قد حُمّلت -->
+<script src="<?= $base ?? '' ?>assets/js/script.js"></script> <!-- في آخر الصفحة حتى تكون العناصر قد حُمّلت -->
 </body>
 </html>
