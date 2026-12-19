@@ -1,13 +1,14 @@
 # موقع تعليمي عن مصطلح Inference (الاستدلال في الذكاء الاصطناعي)
 
-مشروع جامعي: موقع تعريفي بثماني صفحات ولوحة تحكم للمدير.
+مشروع جامعي: موقع تعريفي بتسع صفحات (منها اختبار تفاعلي) ولوحة تحكم للمدير.
 التقنيات: HTML + CSS + JavaScript بسيط + PHP إجرائي (بدون كلاسات أو مكتبات) + MySQL.
 
 ## بنية المشروع
 ```
 inference-website/
 ├── index.php  about.php  how.php  compare.php     الصفحات العامة
-│   examples.php  applications.php  articles.php  contact.php
+│   examples.php  applications.php  articles.php
+│   quiz.php  contact.php
 ├── admin/                  لوحة التحكم (كلها محمية بتسجيل الدخول عدا login.php)
 │   ├── login.php  logout.php  dashboard.php
 │   └── articles.php  article_form.php  messages.php

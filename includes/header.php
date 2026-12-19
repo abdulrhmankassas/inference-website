@@ -26,6 +26,7 @@ if ($adminPage && is_logged_in()) {
         'examples.php'     => 'أمثلة',
         'applications.php' => 'التطبيقات',
         'articles.php'     => 'المقالات',
+        'quiz.php'         => 'اختبر نفسك',
         'contact.php'      => 'تواصل معنا',
     ];
 }

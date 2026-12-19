@@ -29,6 +29,11 @@ require __DIR__ . '/includes/header.php';    // تضمين رأس الصفحة �
         <p>أين نصادف Inference في حياتنا اليومية؟</p>
         <a href="applications.php">شاهد التطبيقات</a>
     </div>
+    <div class="card"> <!-- البطاقة الرابعة -->
+        <h2>اختبر نفسك</h2>
+        <p>عشرة أسئلة سريعة لتعرف مدى فهمك للمصطلح.</p>
+        <a href="quiz.php">ابدأ الاختبار</a>
+    </div>
 </div>
 
 <?php
